@@ -1,0 +1,33 @@
+name: Showcase Integrity & Zero Source-Leak Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-showcase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Documentation Repository
+        uses: actions/checkout@v4
+
+      - name: Verify Core Documentation & Sample SQA Files Exist
+        run: |
+          for file in README.md ARCHITECTURE.md RULES_CATALOG.md SQA_DELIVERABLES.md CHANGELOG.md SECURITY.md LICENSE samples/RChanger_Enterprise_SQA_Sample_Audit_Report.pdf examples/rchanger-php-upgrade-workflow.yml; do
+            if [ ! -f "$file" ]; then
+              echo "Missing required file: $file"
+              exit 1
+            fi
+          done
+          echo "All showcase documentation and sample SQA artifacts verified."
+
+      - name: Verify Zero Proprietary Source Code or Binaries Exposed
+        run: |
+          leaks=$(find . -not -path './.git/*' -type f \( -name '*.php' -o -name '*.go' -o -name '*.exe' \) | wc -l)
+          if [ "$leaks" -ne 0 ]; then
+            echo "ERROR: Proprietary source or executable file detected!"
+            exit 1
+          fi
+          echo "PASSED: 0 proprietary source or executable files present."
