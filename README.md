@@ -153,7 +153,7 @@ Download official signed packages from the [**RChanger Enterprise Portal**](http
 ./RChanger_Pro.exe --dir="C:\xampp\htdocs\legacy-app" --target=8.5
 ```
 
-See [`.github/workflows/rchanger-php-upgrade-example.yml`](./.github/workflows/rchanger-php-upgrade-example.yml) for a full DevSecOps PR quality-gate pipeline with automated rollback.
+See [`examples/rchanger-php-upgrade-workflow.yml`](./examples/rchanger-php-upgrade-workflow.yml) for a full DevSecOps PR quality-gate pipeline with automated rollback.
 
 ---
 
