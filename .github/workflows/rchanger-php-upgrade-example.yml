@@ -1,0 +1,38 @@
+name: RChanger PHP 8.5 DevSecOps Quality Gate & Auto-Rollback
+
+on:
+  pull_request:
+    branches: [ main, master ]
+  push:
+    branches: [ main, master ]
+
+jobs:
+  rchanger-php-upgrade-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Provision Offline Wildcard License Key
+        run: echo "${{ secrets.RCHANGER_LICENSE_KEY }}" > ./license.key
+
+      - name: Run Dry-Run Audit & Strict SQA Quality Gate
+        run: |
+          chmod +x ./rchanger_linux_x64
+          ./rchanger_linux_x64 --dir=. --target=8.5 --dry-run
+          php v2/cli.php --dir=. --mode=audit --ci --quality-gate=strict --fail-on=error --format=json --export-proof-pack=./sqa-proof
+
+      - name: Upload OASIS SARIF 2.1.0 Report to GitHub Security
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ./SQA/rchanger-sqa-results.sarif
+
+      - name: Execute Automated PHPUnit Regression Suite
+        run: vendor/bin/phpunit
+
+      - name: Automated Deterministic Rollback on Failure
+        if: failure()
+        run: |
+          [ -f ./RESTORE_ALL_ORIGINAL_FILES.sh ] && bash ./RESTORE_ALL_ORIGINAL_FILES.sh || true
+          [ -f ./SQA/rchanger_remediation.patch ] && git apply -R ./SQA/rchanger_remediation.patch || true
