@@ -1,0 +1,24 @@
+PROPRIETARY COMMERCIAL SOFTWARE LICENSE — RCHANGER ENTERPRISE
+
+Copyright (c) 2026 RChanger Enterprise (https://phpversionupgrade.com).
+All rights reserved.
+
+1. PROPRIETARY OWNERSHIP
+   The RChanger Enterprise software binaries, AST refactoring engine (702 rules),
+   compiled executables, and internal source code are the exclusive proprietary
+   intellectual property of RChanger Enterprise.
+
+2. THIS PUBLIC REPOSITORY
+   Only the Markdown documentation, architectural specifications, sample SQA
+   overviews, and example CI/CD workflow templates contained directly in this
+   public showcase repository may be viewed and copied for evaluating RChanger
+   Enterprise or integrating RChanger CLI into your CI/CD pipelines.
+
+3. RESTRICTIONS
+   You may NOT redistribute, decompile, reverse-engineer, bypass hardware
+   node-lock licensing, or resell commercial RChanger Enterprise binaries without
+   an active signed commercial license from https://phpversionupgrade.com.
+
+For licensing, enterprise contracts, or custom support:
+Website: https://phpversionupgrade.com
+Email:   support@phpversionupgrade.com
